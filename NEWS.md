@@ -1,6 +1,7 @@
 simhelpers (development)
 =======================
 * Improved input validation for `bundle_sim()`. (Thanks to @M-Colley, PR d2f3252e1acd7e4609d1d63db66299e8bf70c1b2)
+* `extrapolate_coverage()` now counts an interval whose bound equals `true_param` as covering it, as `calc_coverage()` does.
 
 simhelpers 0.3.2
 =======================

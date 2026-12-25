@@ -436,3 +436,19 @@ test_that("extrapolate_coverage options work with infinite widths.", {
   expect_equal(res_winz_diff$boot_width_percentile[7], 0)
 
 })
+
+test_that("extrapolate_coverage counts bounds equal to true_param like calc_coverage does.", {
+
+  CI <- data.frame(
+    bootstraps = c(99, 199),
+    percentile_lower = c(2, 2),
+    percentile_upper = c(3, 3)
+  )
+
+  for (true_param in c(2, 3)) {
+    res <- extrapolate_coverage(CI_subsamples = list(CI, CI), true_param = true_param, criteria = "coverage")
+    full <- calc_coverage(lower_bound = c(2, 2), upper_bound = c(3, 3), true_param = true_param, criteria = "coverage")
+    expect_equal(res$boot_coverage_percentile[1:2], rep(full$coverage, 2), ignore_attr = TRUE)
+  }
+
+})
