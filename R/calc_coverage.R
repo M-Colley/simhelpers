@@ -336,7 +336,7 @@ extrapolate_coverage <- function(
 
     # summarize across replications
     dat$boot_width <- summarize_by_boot(width_proj, mean, format = format, na.rm = TRUE)
-    dat$boot_width_mcse <- summarize_by_boot(width_proj, \(y) sd(y, na.rm = TRUE) / sqrt(K), format = format)
+    dat$boot_width_mcse <- summarize_by_boot(width_proj, \(y) sd(y, na.rm = TRUE) / sqrt(sum(!is.na(y))), format = format)
   }
 
   if (!nested) {

@@ -436,3 +436,19 @@ test_that("extrapolate_coverage options work with infinite widths.", {
   expect_equal(res_winz_diff$boot_width_percentile[7], 0)
 
 })
+
+test_that("extrapolate_coverage width MCSE counts only replications with a CI.", {
+
+  CI <- lapply(1:4, \(i) data.frame(
+    bootstraps = c(99, 199),
+    percentile_lower = 0,
+    percentile_upper = i + c(0, 0.5)
+  ))
+  missing_CI <- CI[[1]]
+  missing_CI$percentile_upper <- NA_real_
+
+  res <- extrapolate_coverage(CI_subsamples = c(CI, list(missing_CI)), true_param = 0.5, criteria = "width")
+
+  expect_equal(res$boot_width_mcse_percentile[1:2], rep(sd(1:4) / sqrt(4), 2))
+
+})

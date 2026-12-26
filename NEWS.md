@@ -1,5 +1,6 @@
 simhelpers (development)
 =======================
+* The width MCSE of `extrapolate_coverage()` now counts only the replications with a confidence interval.
 * Improved input validation for `bundle_sim()`. (Thanks to @M-Colley, PR d2f3252e1acd7e4609d1d63db66299e8bf70c1b2)
 
 simhelpers 0.3.2
